@@ -96,7 +96,7 @@ public partial class TenantsPage : ContentPage
     {
         if (UnitPicker.SelectedItem is not Unit selectedUnit)
         {
-            await DisplayAlert("Validation Error", "Please select a unit to assign.", "OK");
+            await DisplayAlertAsync("Validation Error", "Please select a unit to assign.", "OK");
             return;
         }
 

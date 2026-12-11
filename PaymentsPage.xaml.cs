@@ -123,7 +123,7 @@ Thank you for your payment!
             }
             catch (Exception ex)
             {
-                await DisplayAlert("Error", $"Could not share receipt: {ex.Message}", "OK");
+                await DisplayAlertAsync("Error", $"Could not share receipt: {ex.Message}", "OK");
             }
         }
     }

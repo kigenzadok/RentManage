@@ -68,7 +68,7 @@ public partial class ProfilePage : ContentPage
     {
         if (string.IsNullOrWhiteSpace(FullNameEntry.Text))
         {
-            await DisplayAlert("Validation Error", "Please enter a full name.", "OK");
+            await DisplayAlertAsync("Validation Error", "Please enter a full name.", "OK");
             return;
         }
 
