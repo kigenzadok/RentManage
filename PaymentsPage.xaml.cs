@@ -51,13 +51,13 @@ public partial class PaymentsPage : ContentPage
     {
         if (TenantPicker.SelectedItem is not Tenant selectedTenant)
         {
-            await DisplayAlert("Validation Error", "Please select a tenant.", "OK");
+            await DisplayAlertAsync("Validation Error", "Please select a tenant.", "OK");
             return;
         }
 
         if (!decimal.TryParse(AmountEntry.Text, out decimal amount) || amount <= 0)
         {
-            await DisplayAlert("Validation Error", "Please enter a valid amount.", "OK");
+            await DisplayAlertAsync ("Validation Error", "Please enter a valid amount.", "OK");
             return;
         }
 
@@ -129,7 +129,8 @@ Thank you for your payment!
     }
     private async void OnMonthSelected(object sender, DateChangedEventArgs e)
     {
-        await RefreshMonthlyDataAsync(e.NewDate.Year, e.NewDate.Month);
+        DateTime selectedDate = e.NewDate ?? DateTime.Today;
+        await RefreshMonthlyDataAsync(selectedDate.Year, selectedDate.Month);
     }
 
     private async Task RefreshMonthlyDataAsync(int year, int month)
