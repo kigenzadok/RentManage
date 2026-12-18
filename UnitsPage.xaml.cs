@@ -89,19 +89,19 @@ public partial class UnitsPage : ContentPage
     {
         if (PropertyPicker.SelectedItem is not Property selectedProperty)
         {
-            await DisplayAlert("Validation Error", "Please select a property.", "OK");
+            await DisplayAlertAsync("Validation Error", "Please select a property.", "OK");
             return;
         }
 
         if (string.IsNullOrWhiteSpace(UnitNumberEntry.Text))
         {
-            await DisplayAlert("Validation Error", "Please enter a unit number.", "OK");
+            await DisplayAlertAsync("Validation Error", "Please enter a unit number.", "OK");
             return;
         }
 
         if (!decimal.TryParse(MonthlyRentEntry.Text, out decimal rentAmount))
         {
-            await DisplayAlert("Validation Error", "Please enter a valid rent amount.", "OK");
+            await DisplayAlertAsync("Validation Error", "Please enter a valid rent amount.", "OK");
             return;
         }
 

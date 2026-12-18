@@ -21,7 +21,7 @@ public partial class TenantsPage : ContentPage
             OnPropertyChanged();
         }
     }
-
+    //private string _propertyName = string.Empty;
     public TenantsPage(LocalDbService dbService)
     {
         InitializeComponent();
@@ -102,7 +102,7 @@ public partial class TenantsPage : ContentPage
 
         if (string.IsNullOrWhiteSpace(FullNameEntry.Text))
         {
-            await DisplayAlert("Validation Error", "Please enter tenant full name.", "OK");
+            await DisplayAlertAsync("Validation Error", "Please enter tenant full name.", "OK");
             return;
         }
 
@@ -128,7 +128,7 @@ public partial class TenantsPage : ContentPage
         UnitPicker.SelectedItem = null;
         AddFormCard.IsVisible = false;
 
-        await DisplayAlert("Success", "Tenant registered successfully!", "OK");
+        await DisplayAlertAsync("Success", "Tenant registered successfully!", "OK");
 
         // Refresh lists
         await LoadUnitsAsync();
